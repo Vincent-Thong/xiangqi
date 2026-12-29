@@ -8,7 +8,7 @@ class CommonFooter extends HTMLElement {
                 <span>[Singapore] · [Contact / Rules Link]</span>
             </div>
             <div>
-                <a href="board.html">Online Board · 在线棋盘</a> ·
+                <a href="https://xiangqi.xyz/board.html">Online Board · 在线棋盘</a> ·
                 <a href="#events">Events · 赛事</a> ·
                 <a href="#ladder">麒麟榜</a>
             </div>
