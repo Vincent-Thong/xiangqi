@@ -27,29 +27,6 @@ class CommonHeader extends HTMLElement {
       </div>
     </nav>
     `;
-    // this.innerHTML = `
-    //   <div class="topnav">
-    //     <a href="https://xiangqi.xyz/index.html">首页</a>
-    //     <div class="dropdown">
-    //       <button class="dropbtn" type="button" onclick="myFunction()">赛事报道
-    //         <i class="fa fa-caret-down"></i>
-    //       </button>
-    //       <div class="dropdown-content" id="myDropdown">
-    //         <a href="https://xiangqi.xyz/tournament/2025/qiyoubei2025.html">棋友杯2025</a>
-    //         <a href="https://xiangqi.xyz/tournament/2025/qilinbang2025.html">麒麟榜2025</a>
-    //         <a href="https://xiangqi.xyz/tournament/2026/qilinbang2026.html">麒麟榜2026</a>
-    //       </div>
-    //     </div>
-    //     <a href="https://xiangqi.xyz/tournament.html">近期赛事</a>
-    //     <a href="https://xiangqi.xyz/ranking.html">麒麟榜</a>
-    //     <a href="https://xiangqi.xyz/livestream.html">直播室</a>
-    //     <a href="https://xiangqi.xyz/merchant.html">商品</a>
-    //     <a href="https://xiangqi.xyz/tournament_manager.html">编排比赛</a>
-    //     <a href="https://xiangqi.xyz/classroom/index.html">在线课堂</a>
-    //     <a href="https://xiangqi.xyz/contact.html">联络我们</a>
-    //     <a href="https://xiangqi.xyz/about.html">关于我们</a>
-    //   </div>
-    // `;
     setActivePage(this);
   }
 }
