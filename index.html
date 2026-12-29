@@ -162,20 +162,22 @@
     flex-wrap: wrap;
     gap: 12px;
   }
-  .hero-emblem {
-    background: radial-gradient(circle, rgba(212, 160, 23, 0.16), transparent 70%);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
+.hero-emblem {
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.18), rgba(18, 12, 5, 0.65) 75%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
   }
-  .hero-emblem img {
-    width: 100%;
-    max-width: 280px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 2px solid rgba(212, 160, 23, 0.45);
+.hero-emblem img {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  filter: sepia(0.22) brightness(0.92) contrast(1.04);
   }
   .emblem-caption {
     margin-top: 10px;
@@ -374,23 +376,6 @@
   <script src="assets/js/dropdown.js"></script>
   <script src="assets/js/headerFooterManager.js"></script>
   <common-header></common-header>
-<!-- 
-  <nav class="subnav" aria-label="Page sections">
-    <div class="container subnav-inner">
-      <a class="brand-mini" href="#top">
-        <img src="assets/img/logo.jpeg" alt="Kirin Xiangqi emblem">
-        <span>Kirin Xiangqi · 麒麟象棋队 · T25SS0047J</span>
-      </a>
-      <div class="nav-links">
-        <a href="#about">关于 · About</a>
-        <a href="#events">赛事 · Events</a>
-        <a href="#ladder">麒麟榜 · Ladder</a>
-        <a href="#gallery">剪影 · Gallery</a>
-        <a href="board.html"><strong>在线棋盘 · Online Board</strong></a>
-        <a href="#join">加入 · Join</a>
-      </div>
-    </div>
-  </nav> -->
 
   <main id="top" class="container">
     <!-- Hero -->
