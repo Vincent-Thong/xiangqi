@@ -4,7 +4,7 @@ class CommonHeader extends HTMLElement {
       <nav class="subnav" aria-label="Page sections">
         <div class="container subnav-inner">
           <a class="brand-mini" href="https://xiangqi.xyz/index.html#top">
-            <img src="assets/img/logo.jpeg" alt="Kirin Xiangqi emblem">
+            <img src="https://xiangqi.xyz/assets/img/logo.jpeg" alt="Kirin Xiangqi emblem">
             <span>Kirin Xiangqi · 麒麟象棋队 · T25SS0047J</span>
           </a>
           <div class="nav-links">
