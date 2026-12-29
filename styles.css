@@ -380,6 +380,7 @@ common-header {
 .subnav a:hover,
 .subnav a:focus-visible {
   text-decoration: none;
+  border-bottom: 2px solid transparent;
 }
 
 .subnav .nav-links > a:hover,
