@@ -3,12 +3,12 @@ class CommonHeader extends HTMLElement {
     this.innerHTML = `
       <nav class="subnav" aria-label="Page sections">
         <div class="container subnav-inner">
-          <a class="brand-mini" href="#top">
+          <a class="brand-mini" href="https://xiangqi.xyz/index.html#top">
             <img src="assets/img/logo.jpeg" alt="Kirin Xiangqi emblem">
             <span>Kirin Xiangqi · 麒麟象棋队 · T25SS0047J</span>
           </a>
           <div class="nav-links">
-            <a href="#about">关于 · About</a>
+            <a href="https://xiangqi.xyz/index.html#about">关于 · About</a>
             <div class="dropdown">
               <button class="dropbtn" type="button" onclick="myFunction()">赛事报道
                 <i class="fa fa-caret-down"></i>
@@ -19,10 +19,10 @@ class CommonHeader extends HTMLElement {
                 <a href="https://xiangqi.xyz/tournament/2026/qilinbang2026.html">麒麟榜2026</a>
               </div>
             </div>
-            <a href="#ladder">麒麟榜 · Ladder</a>
-            <a href="#gallery">剪影 · Gallery</a>
-            <a href="board.html"><strong>在线棋盘 · Online Board</strong></a>
-            <a href="#join">加入 · Join</a>
+            <a href="https://xiangqi.xyz/index.html#ladder">麒麟榜 · Ladder</a>
+            <a href="https://xiangqi.xyz/index.html#gallery">剪影 · Gallery</a>
+            <a href="https://xiangqi.xyz/board.html"><strong>在线棋盘 · Online Board</strong></a>
+            <a href="https://xiangqi.xyz/index.html#join">加入 · Join</a>
           </div>
         </div>
       </nav>
@@ -42,8 +42,8 @@ class CommonFooter extends HTMLElement {
           </div>
           <div>
             <a href="https://xiangqi.xyz/board.html">Online Board · 在线棋盘</a> ·
-            <a href="#events">Events · 赛事</a> ·
-            <a href="#ladder">麒麟榜</a>
+            <a href="https://xiangqi.xyz/index.html#events">Events · 赛事</a> ·
+            <a href="https://xiangqi.xyz/index.html#ladder">麒麟榜</a>
           </div>
         </div>
       </footer>
