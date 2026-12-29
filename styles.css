@@ -373,15 +373,20 @@ common-header {
   position: static; /* let common-header handle sticking */
   background: var(--ui-bg, #12100a);
 }
-/* .subnav {
-  width: 100%;
-  background: rgba(18, 12, 5, 0.92);
-  border-bottom: 1px solid var(--border, var(--ui-border));
-  backdrop-filter: blur(8px);
-  position: sticky;
-  top: 0;
-  z-index: 40;
-} */
+
+.subnav a,
+.subnav a:link,
+.subnav a:visited,
+.subnav a:hover,
+.subnav a:focus-visible {
+  text-decoration: none;
+}
+
+.subnav .nav-links > a:hover,
+.subnav .nav-links > a.active {
+  color: var(--gold-light);
+  border-bottom: 2px solid var(--gold);
+}
 
 .subnav .container {
   width: min(1120px, 92vw);
