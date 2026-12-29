@@ -33,7 +33,7 @@ class CommonFooter extends HTMLElement {
       <footer>
         <div class="container footer-grid">
           <div>
-            <strong style="color:var(--parchment, var(--ui-text));">Kirin Xiangqi · 麒麟象棋队</strong><br>
+            <strong style="color:var(--parchment, var(--ui-text));">Kirin Xiangqi · 麒麟象棋队 · T25SS0047J</strong><br>
             <span>[Singapore] · [Contact / Rules Link]</span>
           </div>
           <div>
