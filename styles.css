@@ -366,10 +366,12 @@ common-header {
   position: sticky;
   top: 0;
   z-index: 40;
+  background: var(--ui-bg, #12100a);
 }
 
 .subnav {
   position: static; /* let common-header handle sticking */
+  background: var(--ui-bg, #12100a);
 }
 /* .subnav {
   width: 100%;
