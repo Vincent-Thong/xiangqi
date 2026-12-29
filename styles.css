@@ -363,9 +363,15 @@ tr:hover td { background: rgba(212,160,23,.04); }
 common-header {
   display: block;
   width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 
 .subnav {
+  position: static; /* let common-header handle sticking */
+}
+/* .subnav {
   width: 100%;
   background: rgba(18, 12, 5, 0.92);
   border-bottom: 1px solid var(--border, var(--ui-border));
@@ -373,7 +379,7 @@ common-header {
   position: sticky;
   top: 0;
   z-index: 40;
-}
+} */
 
 .subnav .container {
   width: min(1120px, 92vw);
