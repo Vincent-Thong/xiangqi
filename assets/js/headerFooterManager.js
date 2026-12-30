@@ -38,7 +38,7 @@ class CommonFooter extends HTMLElement {
         <div class="container footer-grid">
           <div>
             <strong style="color:var(--parchment, var(--ui-text));">Kirin Xiangqi · 麒麟象棋队 · T25SS0047J</strong><br>
-            <span>[Singapore] · [Contact / Rules Link]</span>
+            <span>[Singapore] · [West Zone]</span>
           </div>
           <div>
             <a href="https://xiangqi.xyz/board.html">Online Board · 在线棋盘</a> ·
