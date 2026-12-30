@@ -1,0 +1,618 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>麒麟象棋队</title> 
+  <style>
+    h2 {
+      padding: 0px;
+      margin: 0px;
+    }
+    h6 { display: inline; }
+
+    /* Elo Leaderboard & Calculator Styles */
+    .elo-section {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .elo-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      background: #f8f9fa;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      align-items: end;
+    }
+    .elo-add-player {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 12px;
+      background: #faf6eb;
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px solid #efe3c2;
+      margin-bottom: 20px;
+      align-items: end;
+    }
+    @media (max-width: 640px) {
+      .elo-add-player {
+        grid-template-columns: 1fr;
+      }
+    }
+    .elo-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .elo-field label {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: #444;
+    }
+    .elo-field select,
+    .elo-field input {
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+    .elo-btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95em;
+      transition: background 0.2s;
+    }
+    .elo-btn-primary { background: #b8860b; color: #fff; }
+    .elo-btn-primary:hover { background: #9a7009; }
+    .elo-btn-secondary { background: #e9ecef; color: #333; }
+    .elo-btn-secondary:hover { background: #dde1e5; }
+    .elo-btn-danger { background: #dc3545; color: #fff; }
+    .elo-btn-danger:hover { background: #b02a37; }
+    .elo-btn-sm {
+      padding: 5px 9px;
+      font-size: 0.8em;
+    }
+
+    .elo-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .elo-table th, .elo-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .elo-table th {
+      background: #faf6eb;
+      color: #333;
+      font-weight: 600;
+    }
+    .elo-table tr:hover { background: #fcfcfc; }
+    .elo-delta-pos { color: #198754; font-weight: 600; }
+    .elo-delta-neg { color: #dc3545; font-weight: 600; }
+    .elo-delta-zero { color: #6c757d; }
+
+    .elo-actions-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .elo-history {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #eee;
+      border-radius: 4px;
+      padding: 10px;
+      background: #fafafa;
+      font-size: 0.9em;
+    }
+    .elo-history-item {
+      padding: 6px 4px;
+      border-bottom: 1px dashed #e2e2e2;
+    }
+    .elo-history-item:last-child { border-bottom: none; }
+    .elo-name-input {
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: inherit;
+      width: 100%;
+      padding: 2px 4px;
+    }
+    .elo-name-input:focus {
+      border-color: #b8860b;
+      background: #fff;
+      outline: none;
+      border-radius: 3px;
+    }
+  </style>
+</head> 
+<body> 
+  <common-header></common-header>
+  <script src="assets/js/dropdown.js"></script>
+  <script src="assets/js/headerFooterManager.js"></script>
+
+  <div> 
+    <h2>麒麟榜2027,规则</h2>
+    <h6>28 December 2026</h6>
+    <ol>
+      <li><strong>挑战义务：</strong>排名较低者向较高者发起挑战时，受挑战方必须应战，不得无故拒绝。</li>
+      <li><strong>比赛期限：</strong>挑战确认后，双方须在两周内完成对局。</li>
+      <li><strong>冷却期规则：</strong>挑战失败者须进入为期两周的冷却期，期间不得再次发起挑战。</li>
+      <li><strong>入榜资格：</strong>棋手每年须至少参与六场排名赛，方可纳入年度排行榜。</li>
+      <li><strong>排名更替：</strong>挑战成功者直接取代被挑战者的名次，原排名及其后的棋手依次顺延一位（例：第5名挑战第1名并获胜，则其升至第1名，原第1名降为第2名，原第2名降为第3名，以此类推）。</li>
+      <li><strong>赛制与用时：</strong>挑战赛须分出胜负。常规赛共两局，双方各执一先一后（每方20分钟，每步加5秒）。若打平，则抽签决定先后手加赛一局快棋（10分钟包干）；若再战平，则交换先后手加赛一局超快棋（5分钟包干），该局和棋则执黑方胜。</li>
+      <li><strong>规则修订：</strong>理事会有权对本赛制进行补充与完善，任何修改均须经理事会表决，获得过半数赞成票方可通过。</li>
+      <li><strong>结算与奖金：</strong>年度排名结算截止日期为11月30日，奖金将于12月发放。前三名奖金分别为：冠军 S$350、亚军 S$300、季军 S$250。</li>
+    </ol>
+  </div> 
+
+  <div class="page-header">
+    <h1>麒 麟 榜</h1>
+    <p class="subtitle" id="playerCountSubtitle">30 December 2026 · 10-Player Elo Rating System (Fresh Start: 1500 · 2/1/0 Scoring)</p>
+    <div class="gold-divider"></div>
+  </div>
+
+  <!-- Interactive Elo Leaderboard & Calculator -->
+  <section class="elo-section">
+    <h3>添加棋手 / Add Player</h3>
+    <div class="elo-add-player">
+      <div class="elo-field">
+        <label for="newPlayerName">棋手姓名与级别 (Name & Division)</label>
+        <input type="text" id="newPlayerName" placeholder="例如：李俊龙 （乙级）" onkeydown="if(event.key==='Enter') addPlayer()">
+      </div>
+      <div class="elo-field">
+        <label for="newPlayerRating">初始积分 (Starting Elo)</label>
+        <input type="number" id="newPlayerRating" value="1500" min="100" max="3500" step="0.1">
+      </div>
+      <button class="elo-btn elo-btn-primary" onclick="addPlayer()">添加棋手 (Add)</button>
+    </div>
+
+    <h3>记录对局 / Record Match</h3>
+    <div class="elo-controls">
+      <div class="elo-field">
+        <label for="playerA">棋手 A (Player A)</label>
+        <select id="playerA"></select>
+      </div>
+      <div class="elo-field">
+        <label for="playerB">棋手 B (Player B)</label>
+        <select id="playerB"></select>
+      </div>
+      <div class="elo-field">
+        <label for="matchResult">赛果 (Result for A)</label>
+        <select id="matchResult">
+          <option value="2">胜 (Win - 2 pts)</option>
+          <option value="1">和 (Draw - 1 pt)</option>
+          <option value="0">负 (Loss - 0 pt)</option>
+        </select>
+      </div>
+      <div class="elo-field">
+        <label for="kFactor">K-Factor</label>
+        <input type="number" id="kFactor" value="32" min="1" max="100">
+      </div>
+      <button class="elo-btn elo-btn-primary" onclick="recordMatch()">提交并计算 (Update Elo)</button>
+    </div>
+
+    <h3>实时排行榜 / Standings</h3>
+    <p style="font-size: 0.85em; color: #666; margin-top: 0;">Tip: Click any player name in the table to rename them directly. Scoring: Win = 2, Draw = 1, Loss = 0.</p>
+    <table class="elo-table">
+      <thead>
+        <tr>
+          <th style="width: 60px;">排名</th>
+          <th>棋手 (Player)</th>
+          <th style="width: 110px;">积分 (Elo)</th>
+          <th style="width: 90px;">上局变化</th>
+          <th style="width: 90px;">得分 (Pts)</th>
+          <th style="width: 80px;">对局数</th>
+          <th style="width: 110px;">胜 / 和 / 负</th>
+          <th style="width: 75px;">操作</th>
+        </tr>
+      </thead>
+      <tbody id="standingsBody"></tbody>
+    </table>
+
+    <div class="elo-actions-bar">
+      <button class="elo-btn elo-btn-secondary" onclick="undoLastMatch()">撤销上一局 (Undo)</button>
+      <button class="elo-btn elo-btn-secondary" onclick="exportData()">导出 JSON (Export)</button>
+      <button class="elo-btn elo-btn-secondary" onclick="document.getElementById('importFileInput').click()">导入 JSON (Import)</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="importData(event)">
+      <button class="elo-btn elo-btn-danger" onclick="resetAll()">重置为 1500 (Reset All)</button>
+    </div>
+
+    <h3 style="margin-top: 24px;">对局记录 / Match History</h3>
+    <div id="matchHistory" class="elo-history">
+      <div style="color: #888;">暂无对局记录 (No matches recorded yet).</div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = 'qilin_elo_10players_210_v1';
+    const DEFAULT_RATING = 1500;
+
+    // Default 10 players (starting fresh at 1500 Elo)
+    function createInitialPlayers() {
+      const names = [
+        '鉏益南 （甲级）',
+        '于泓湜 （tbd）',
+        '李永耀 （甲级）',
+        '唐永顺 （甲级）',
+        '朱永吉 （大师）',
+        '吴家乐 （甲级）',
+        '陈中和 （甲级）',
+        '钟荣祥 （乙级）',
+        '罗进辉 （无级）',
+        '郭锦聪 （甲级）'
+      ];
+      return names.map((name, index) => ({
+        id: index + 1,
+        name,
+        rating: DEFAULT_RATING,
+        lastDelta: 0,
+        pts: 0,
+        wins: 0,
+        draws: 0,
+        losses: 0
+      }));
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return {
+        players: createInitialPlayers(),
+        history: []
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Core Elo Calculation Formula using 2 / 1 / 0 scoring (normalized to 1 / 0.5 / 0 for expected comparison)
+    function calculateNewElo(playerRating, opponentRating, score210, kFactor = 32) {
+      const normalizedScore = score210 / 2;
+      const expected = 1 / (1 + Math.pow(10, (opponentRating - playerRating) / 400));
+      return Math.round((playerRating + kFactor * (normalizedScore - expected)) * 10) / 10;
+    }
+
+    function getPlayerPts(p) {
+      if (typeof p.pts === 'number') return p.pts;
+      return (p.wins || 0) * 2 + (p.draws || 0) * 1;
+    }
+
+    function getNextPlayerId() {
+      const maxId = state.players.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0);
+      return maxId + 1;
+    }
+
+    function addPlayer() {
+      const nameInput = document.getElementById('newPlayerName');
+      const ratingInput = document.getElementById('newPlayerRating');
+      const name = nameInput.value.trim();
+      const rating = Number(ratingInput.value);
+
+      if (!name) {
+        alert('请输入棋手姓名。(Please enter a player name.)');
+        nameInput.focus();
+        return;
+      }
+      if (!Number.isFinite(rating) || rating < 100 || rating > 3500) {
+        alert('初始积分须在 100 到 3500 之间。(Starting Elo must be between 100 and 3500.)');
+        ratingInput.focus();
+        return;
+      }
+
+      const duplicate = state.players.some(p => p.name.toLowerCase() === name.toLowerCase());
+      if (duplicate && !confirm(`已存在同名棋手 "${name}"，仍要添加吗？(Add duplicate name?)`)) {
+        return;
+      }
+
+      state.players.push({
+        id: getNextPlayerId(),
+        name,
+        rating: Math.round(rating * 10) / 10,
+        lastDelta: 0,
+        pts: 0,
+        wins: 0,
+        draws: 0,
+        losses: 0
+      });
+
+      nameInput.value = '';
+      ratingInput.value = String(DEFAULT_RATING);
+      saveState();
+      renderAll();
+    }
+
+    function removePlayer(id) {
+      if (state.players.length <= 2) {
+        alert('至少需要保留 2 位棋手才能进行对局。(At least 2 players are required.)');
+        return;
+      }
+      const player = state.players.find(p => p.id === id);
+      if (!player) return;
+      if (!confirm(`确定要从排行榜移除 "${player.name}" 吗？(Remove this player from standings?)`)) {
+        return;
+      }
+      state.players = state.players.filter(p => p.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function renderSubtitle() {
+      const el = document.getElementById('playerCountSubtitle');
+      if (el) {
+        el.textContent = `30 December 2026 · ${state.players.length}-Player Elo Rating System (Fresh Start: 1500 · 2/1/0 Scoring)`;
+      }
+    }
+
+    function renderSelects() {
+      const selA = document.getElementById('playerA');
+      const selB = document.getElementById('playerB');
+      const prevA = selA.value;
+      const prevB = selB.value;
+
+      selA.innerHTML = '';
+      selB.innerHTML = '';
+
+      state.players.forEach(p => {
+        const optA = new Option(`${p.name} (${p.rating})`, p.id);
+        const optB = new Option(`${p.name} (${p.rating})`, p.id);
+        selA.add(optA);
+        selB.add(optB);
+      });
+
+      if (prevA && state.players.some(p => String(p.id) === String(prevA))) selA.value = prevA;
+      if (prevB && state.players.some(p => String(p.id) === String(prevB))) selB.value = prevB;
+      else if (state.players.length > 1) selB.value = state.players[1].id;
+    }
+
+    function renderStandings() {
+      const tbody = document.getElementById('standingsBody');
+      const sorted = [...state.players].sort((a, b) => {
+        if (b.rating !== a.rating) return b.rating - a.rating;
+        const ptsDiff = getPlayerPts(b) - getPlayerPts(a);
+        if (ptsDiff !== 0) return ptsDiff;
+        if (b.wins !== a.wins) return b.wins - a.wins;
+        return a.id - b.id;
+      });
+
+      tbody.innerHTML = sorted.map((p, idx) => {
+        const games = p.wins + p.draws + p.losses;
+        const pts = getPlayerPts(p);
+        let deltaClass = 'elo-delta-zero';
+        let deltaText = '0.0';
+        if (p.lastDelta > 0) { deltaClass = 'elo-delta-pos'; deltaText = `+${p.lastDelta.toFixed(1)}`; }
+        else if (p.lastDelta < 0) { deltaClass = 'elo-delta-neg'; deltaText = p.lastDelta.toFixed(1); }
+
+        return `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td>
+              <input class="elo-name-input" type="text" value="${p.name.replace(/"/g, '"')}" 
+                onchange="renamePlayer(${p.id}, this.value)">
+            </td>
+            <td><strong>${p.rating.toFixed(1)}</strong></td>
+            <td class="${deltaClass}">${deltaText}</td>
+            <td><strong>${pts}</strong></td>
+            <td>${games}</td>
+            <td>${p.wins} / ${p.draws} / ${p.losses}</td>
+            <td><button class="elo-btn elo-btn-secondary elo-btn-sm" onclick="removePlayer(${p.id})" title="Remove">移除</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('matchHistory');
+      if (state.history.length === 0) {
+        container.innerHTML = '<div style="color: #888;">暂无对局记录 (No matches recorded yet).</div>';
+        return;
+      }
+
+      container.innerHTML = [...state.history].reverse().map(m => {
+        const resultLabel = m.scoreA === 2 ? '胜 (2-0)' : (m.scoreA === 1 ? '和 (1-1)' : '负 (0-2)');
+        const dA = m.deltaA >= 0 ? `+${m.deltaA.toFixed(1)}` : m.deltaA.toFixed(1);
+        const dB = m.deltaB >= 0 ? `+${m.deltaB.toFixed(1)}` : m.deltaB.toFixed(1);
+        return `
+          <div class="elo-history-item">
+            <strong>[${m.time}]</strong> ${m.nameA} (${m.oldA} → ${m.newA}, ${dA})
+            <strong>${resultLabel}</strong>
+            ${m.nameB} (${m.oldB} → ${m.newB}, ${dB}) · K=${m.kFactor}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function recordMatch() {
+      const idA = Number(document.getElementById('playerA').value);
+      const idB = Number(document.getElementById('playerB').value);
+      const scoreA = Number(document.getElementById('matchResult').value);
+      const kFactor = Number(document.getElementById('kFactor').value) || 32;
+
+      if (idA === idB) {
+        alert('请选择两位不同的棋手。(Please select two different players.)');
+        return;
+      }
+
+      const pA = state.players.find(p => p.id === idA);
+      const pB = state.players.find(p => p.id === idB);
+      if (!pA || !pB) return;
+
+      const scoreB = 2 - scoreA;
+
+      const oldA = pA.rating;
+      const oldB = pB.rating;
+      const newA = calculateNewElo(oldA, oldB, scoreA, kFactor);
+      const newB = calculateNewElo(oldB, oldA, scoreB, kFactor);
+      const deltaA = Math.round((newA - oldA) * 10) / 10;
+      const deltaB = Math.round((newB - oldB) * 10) / 10;
+
+      // Update player stats & 2/1/0 points
+      pA.rating = newA;
+      pB.rating = newB;
+      pA.lastDelta = deltaA;
+      pB.lastDelta = deltaB;
+      pA.pts = getPlayerPts(pA) + scoreA;
+      pB.pts = getPlayerPts(pB) + scoreB;
+
+      if (scoreA === 2) { pA.wins++; pB.losses++; }
+      else if (scoreA === 1) { pA.draws++; pB.draws++; }
+      else { pA.losses++; pB.wins++; }
+
+      state.history.push({
+        time: new Date().toLocaleDateString('en-SG', { day: '2-digit', month: 'short', year: 'numeric' }),
+        idA, idB, nameA: pA.name, nameB: pB.name,
+        oldA, oldB, newA, newB, deltaA, deltaB,
+        scoreA, scoreB, kFactor
+      });
+
+      saveState();
+      renderAll();
+    }
+
+    function undoLastMatch() {
+      if (state.history.length === 0) return;
+      const last = state.history.pop();
+      const pA = state.players.find(p => p.id === last.idA);
+      const pB = state.players.find(p => p.id === last.idB);
+
+      if (pA) {
+        pA.rating = last.oldA;
+        pA.lastDelta = 0;
+        const scoreA = typeof last.scoreA === 'number' ? last.scoreA : 0;
+        pA.pts = Math.max(0, getPlayerPts(pA) - scoreA);
+        if (scoreA === 2) pA.wins--;
+        else if (scoreA === 1) pA.draws--;
+        else pA.losses--;
+      }
+      if (pB) {
+        pB.rating = last.oldB;
+        pB.lastDelta = 0;
+        const scoreA = typeof last.scoreA === 'number' ? last.scoreA : 0;
+        const scoreB = typeof last.scoreB === 'number' ? last.scoreB : (2 - scoreA);
+        pB.pts = Math.max(0, getPlayerPts(pB) - scoreB);
+        if (scoreA === 2) pB.losses--;
+        else if (scoreA === 1) pB.draws--;
+        else pB.wins--;
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function renamePlayer(id, newName) {
+      const p = state.players.find(item => item.id === id);
+      if (p && newName.trim()) {
+        p.name = newName.trim();
+        saveState();
+        renderSelects();
+      }
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'qilin-elo-standings-210.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+
+          if (!parsed || !Array.isArray(parsed.players) || parsed.players.length === 0) {
+            throw new Error('Missing players array.');
+          }
+
+          const normalizedPlayers = parsed.players.map((p, idx) => {
+            if (typeof p.name !== 'string' || typeof p.rating !== 'number' || Number.isNaN(p.rating)) {
+              throw new Error(`Invalid player entry at index ${idx}.`);
+            }
+            const wins = Number.isFinite(Number(p.wins)) ? Number(p.wins) : 0;
+            const draws = Number.isFinite(Number(p.draws)) ? Number(p.draws) : 0;
+            const losses = Number.isFinite(Number(p.losses)) ? Number(p.losses) : 0;
+            const pts = Number.isFinite(Number(p.pts)) ? Number(p.pts) : (wins * 2 + draws);
+            return {
+              id: Number.isFinite(Number(p.id)) ? Number(p.id) : idx + 1,
+              name: p.name.trim(),
+              rating: Math.round(p.rating * 10) / 10,
+              lastDelta: typeof p.lastDelta === 'number' ? p.lastDelta : 0,
+              pts,
+              wins,
+              draws,
+              losses
+            };
+          });
+
+          const normalizedHistory = Array.isArray(parsed.history) ? parsed.history : [];
+
+          if (!confirm(`导入 ${normalizedPlayers.length} 位棋手与 ${normalizedHistory.length} 条对局记录，将覆盖当前数据。确定继续？(Overwrite current data with imported JSON?)`)) {
+            return;
+          }
+
+          state = {
+            players: normalizedPlayers,
+            history: normalizedHistory
+          };
+          saveState();
+          renderAll();
+          alert('JSON 导入成功！(JSON imported successfully.)');
+        } catch (err) {
+          alert(`导入失败：无效的 JSON 文件。(Import failed: ${err.message})`);
+        } finally {
+          event.target.value = '';
+        }
+      };
+
+      reader.readAsText(file);
+    }
+
+    function resetAll() {
+      if (confirm('确定要重置所有棋手的积分为 1500（恢复初始 10 人名单）并清空对局记录吗？(Reset all players to 1500?)')) {
+        state = { players: createInitialPlayers(), history: [] };
+        saveState();
+        renderAll();
+      }
+    }
+
+    function renderAll() {
+      renderSubtitle();
+      renderSelects();
+      renderStandings();
+      renderHistory();
+    }
+
+    renderAll();
+  </script>
+</body> 
+</html>
