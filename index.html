@@ -44,52 +44,6 @@
     margin: 0 auto;
   }
 
-  /* Sub-nav / Section jump bar (works alongside <common-header>) */
-  /* .subnav {
-    border-bottom: 1px solid var(--border);
-    background: rgba(18, 12, 5, 0.85);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 40;
-  }
-  .subnav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 0;
-    overflow-x: auto;
-  }
-  .brand-mini {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    white-space: nowrap;
-  }
-  .brand-mini img {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid var(--gold);
-  }
-  .brand-mini span {
-    font-family: 'Cinzel', serif;
-    font-size: 0.9rem;
-    letter-spacing: 0.12em;
-    color: var(--gold-light);
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 0.88rem;
-    white-space: nowrap;
-  }
-  .nav-links a { color: var(--muted); transition: color 0.2s; }
-  .nav-links a:hover { color: var(--gold-light); } */
-
   /* Buttons */
   .btn {
     display: inline-flex;
@@ -162,22 +116,22 @@
     flex-wrap: wrap;
     gap: 12px;
   }
-.hero-emblem {
-  background: radial-gradient(circle, rgba(212, 160, 23, 0.18), rgba(18, 12, 5, 0.65) 75%);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px;
-  text-align: center;
+  .hero-emblem {
+    background: radial-gradient(circle, rgba(212, 160, 23, 0.18), rgba(18, 12, 5, 0.65) 75%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
   }
-.hero-emblem img {
-  width: 100%;
-  max-width: 280px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 2px solid var(--gold);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  filter: sepia(0.22) brightness(0.92) contrast(1.04);
+  .hero-emblem img {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    filter: sepia(0.22) brightness(0.92) contrast(1.04);
   }
   .emblem-caption {
     margin-top: 10px;
@@ -330,14 +284,79 @@
     gap: 6px;
     color: var(--muted);
     font-size: 0.85rem;
-    padding: 14px;
+    padding: 0;
+    overflow: hidden;
     text-align: center;
+    cursor: pointer;
+    width: 100%;
+  }
+  .photo-slot:hover {
+    border-color: var(--gold);
   }
   .photo-slot img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 8px;
+  }
+
+  /* Lightbox */
+  #lightboxModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(22, 15, 7, 0.75);
+    border: 1px solid #d4a017;
+    color: #f0c850;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .lightbox-nav.prev { left: 18px; }
+  .lightbox-nav.next { right: 18px; }
+  .lightbox-stage {
+    position: relative;
+    max-width: 86vw;
+    max-height: 90vh;
+    text-align: center;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #f0c850;
+    font-size: 28px;
+    cursor: pointer;
+  }
+  #lightboxImg {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 8px;
+    border: 2px solid #d4a017;
+  }
+  #lightboxCaption {
+    margin-top: 10px;
+    color: #efe2be;
+    font-size: 0.95rem;
+  }
+  #lightboxCounter {
+    margin-top: 4px;
+    color: #b59b72;
+    font-size: 0.82rem;
   }
 
   /* Join / Footer */
@@ -545,11 +564,7 @@
         <h2>活动剪影</h2>
         <span class="en-tag">COMMUNITY GALLERY</span>
       </div>
-      <div class="gallery-grid">
-        <div class="photo-slot"><i class="fa-regular fa-image"></i><span>[Photo 1: Meetup / 棋聚]</span></div>
-        <div class="photo-slot"><i class="fa-regular fa-image"></i><span>[Photo 2: Tournament / 赛场]</span></div>
-        <div class="photo-slot"><i class="fa-regular fa-image"></i><span>[Photo 3: Group / 合影]</span></div>
-      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
     <!-- Join -->
@@ -566,7 +581,7 @@
           <a class="btn btn-primary" href="https://chat.whatsapp.com/BarGHxUQTWH4PFKJGxCsX3">
             <i class="fa-brands fa-whatsapp"></i> Join Group · 入群
           </a>
-          <a class="btn btn-secondary" href="mailto:[contact@xiangqi.xyz]">
+          <a class="btn btn-secondary" href="mailto:contact@xiangqi.xyz">
             <i class="fa-regular fa-envelope"></i> Email · 邮件
           </a>
         </div>
@@ -574,7 +589,74 @@
     </section>
   </main>
 
-<common-footer></common-footer>
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-nav prev" onclick="prevPhoto(event)" aria-label="Previous photo">❮</button>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+      <img id="lightboxImg" src="" alt="">
+      <div id="lightboxCaption"></div>
+      <div id="lightboxCounter"></div>
+    </div>
+    <button type="button" class="lightbox-nav next" onclick="nextPhoto(event)" aria-label="Next photo">❯</button>
+  </div>
 
+  <common-footer></common-footer>
+
+  <script>
+    const GALLERY_PHOTOS = [
+      { src: 'assets/img/gallery/2026-11-04_罗进辉vs鉏益南.jpeg', caption: 'Meetup · 棋聚' },
+      { src: 'assets/img/gallery/2026-12-27_双人赛.jpeg', caption: 'Tournament · 赛场' },
+      { src: 'assets/img/gallery/2026-10-28_陈中和vs唐永顺.jpeg', caption: 'Review · 复盘' }
+    ];
+
+    let currentPhotoIndex = 0;
+
+    const grid = document.getElementById('galleryGrid');
+    grid.innerHTML = GALLERY_PHOTOS.map((p, i) => `
+      <button type="button" class="photo-slot" onclick="openLightbox(${i})">
+        <img src="${encodeURI(p.src)}" alt="${p.caption}" loading="lazy">
+      </button>
+    `).join('');
+
+    function showPhoto(index) {
+      currentPhotoIndex = (index + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+      const item = GALLERY_PHOTOS[currentPhotoIndex];
+      document.getElementById('lightboxImg').src = encodeURI(item.src);
+      document.getElementById('lightboxImg').alt = item.caption;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxCounter').textContent =
+        `${currentPhotoIndex + 1} / ${GALLERY_PHOTOS.length}`;
+    }
+
+    function openLightbox(index) {
+      showPhoto(index);
+      document.getElementById('lightboxModal').style.display = 'flex';
+    }
+
+    function prevPhoto(event) {
+      if (event) event.stopPropagation();
+      showPhoto(currentPhotoIndex - 1);
+    }
+
+    function nextPhoto(event) {
+      if (event) event.stopPropagation();
+      showPhoto(currentPhotoIndex + 1);
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'lightboxModal' || event.target.getAttribute('aria-label') === 'Close') {
+        document.getElementById('lightboxModal').style.display = 'none';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightboxModal');
+      if (modal.style.display !== 'flex') return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevPhoto();
+      if (e.key === 'ArrowRight') nextPhoto();
+    });
+  </script>
 </body>
 </html>
