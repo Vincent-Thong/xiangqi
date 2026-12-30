@@ -6,62 +6,197 @@
   <meta charset="UTF-8"> 
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
   <title>麒麟象棋队</title> 
+  <style>
+    h2 {
+      padding: 0px;
+      margin: 0px;
+    }
+    h6 { display: inline; }
+
+    .page-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      box-sizing: border-box;
+    }
+
+    /* Prominent Rules Title Banner */
+    .rules-header {
+      text-align: center;
+      margin: 24px 0 22px;
+      padding: 24px 20px;
+      background: linear-gradient(135deg, #2c2214 0%, #4a371a 100%);
+      border-bottom: 4px solid #d4af37;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+    .rules-header h2 {
+      padding: 0;
+      margin: 0 0 10px 0;
+      font-size: 2.1em;
+      font-weight: 800;
+      color: #f8e3a1;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+    .rules-header .rules-title-en {
+      display: block;
+      font-size: 0.62em;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.92;
+    }
+    .rules-header h6 {
+      display: inline-block;
+      margin: 4px 0 0;
+      padding: 3px 14px;
+      font-size: 0.85em;
+      font-weight: 600;
+      color: #2c2214;
+      background: #f5e2a3;
+      border-radius: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .rules-list li {
+      margin-bottom: 10px;
+    }
+    .rule-en {
+      display: block;
+      color: #555;
+      font-size: 0.95em;
+      margin-top: 2px;
+    }
+
+    .ranking-table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+    .ranking-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .ranking-table th,
+    .ranking-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e6e6e6;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .ranking-table th {
+      background: #faf6eb;
+      color: #333;
+      font-weight: 600;
+    }
+    .ranking-table td:nth-child(2),
+    .ranking-table th:nth-child(2) {
+      text-align: left;
+    }
+    .ranking-table tbody tr:hover {
+      background: #fcfaf3;
+    }
+  </style>
 </head> 
-<style>
-  h2  {
-    padding: 0px;
-    margin: 0px;
-  }
-  h6  {display: inline;}
-</style>
 <body> 
   <common-header></common-header>
   <script src="assets/js/dropdown.js"></script>
   <script src="assets/js/headerFooterManager.js"></script>
 
-  <div> 
-    <h2>麒麟榜2027,规则</h2>
-    <h6>28 December 2026</h6>
-    <ol>
-      <li><strong>挑战义务：</strong>排名较低者向较高者发起挑战时，受挑战方必须应战，不得无故拒绝。</li>
-      <li><strong>比赛期限：</strong>挑战确认后，双方须在两周内完成对局。</li>
-      <li><strong>冷却期规则：</strong>挑战失败者须进入为期两周的冷却期，期间不得再次发起挑战。</li>
-      <li><strong>入榜资格：</strong>棋手每年须至少参与六场排名赛，方可纳入年度排行榜。</li>
-      <li><strong>排名更替：</strong>挑战成功者直接取代被挑战者的名次，原排名及其后的棋手依次顺延一位（例：第5名挑战第1名并获胜，则其升至第1名，原第1名降为第2名，原第2名降为第3名，以此类推）。</li>
-      <li><strong>赛制与用时：</strong>挑战赛须分出胜负。常规赛共两局，双方各执一先一后（每方20分钟，每步加5秒）。若打平，则抽签决定先后手加赛一局快棋（10分钟包干）；若再战平，则交换先后手加赛一局超快棋（5分钟包干），该局和棋则执黑方胜。</li>
-      <li><strong>规则修订：</strong>理事会有权对本赛制进行补充与完善，任何修改均须经理事会表决，获得过半数赞成票方可通过。</li>
-      <li><strong>结算与奖金：</strong>年度排名结算截止日期为11月30日，奖金将于12月发放。前三名奖金分别为：冠军 S$350、亚军 S$300、季军 S$250。</li>
-    </ol>
-  </div> 
-  <div class="page-header">
-    <h1>麒 麟 榜</h1>
-    <p class="subtitle">30 November 2026</p>
-    <div class="gold-divider"></div>
-      <ol>
-        <li>鉏益南 （甲级）</li>
-        <li>于泓湜 （tbd）</li>
-        <li>李永耀 （甲级）</li>
-        <li>唐永顺 （甲级）</li>
-        <li>朱永吉 （大师）</li>
-        <li>吴家乐 （甲级）</li>
-        <li>陈中和 （甲级）</li>
-        <li>钟荣祥 （乙级）</li>
-        <li>罗进辉 （无级）</li>
-        <li>郭锦聪 （甲级）</li> 
-        <li>李俊龙 （乙级）</li>
-        <li>汪靖轩 （无级）</li>
-        <li>高青松 （甲级）</li>
-        <li>郭文达 （甲级）</li>
-        <li>郭正有 （乙级）</li>
-        <li>洪健森 （乙级）</li>
-        <li>张起硕 (u18)（无级）</li>
-        <li>辜圣轩 （无级）</li>
-        <li>孙颖文 （乙级）</li>
-        <li>曾钧湧 （乙级）</li>
-        <li>林文才 （无级）</li>
-        <li>戴文翔 （无级）</li>
-
+  <main class="page-content">
+    <div> 
+      <div class="rules-header">
+        <h2>
+          麒麟榜2027,规则
+          <span class="rules-title-en">Kirin Ladder 2027 Rules</span>
+        </h2>
+        <h6>28 December 2026</h6>
+      </div>
+      <ol class="rules-list">
+        <li>
+          <strong>挑战义务：</strong>排名较低者向较高者发起挑战时，受挑战方必须应战，不得无故拒绝。
+          <span class="rule-en"><strong>Obligation to Accept:</strong> When a lower-ranked player challenges a higher-ranked player, the challenged player must accept and may not refuse without valid reason.</span>
+        </li>
+        <li>
+          <strong>比赛期限：</strong>挑战确认后，双方须在两周内完成对局。
+          <span class="rule-en"><strong>Match Deadline:</strong> Once a challenge is confirmed, both players must complete the match within two weeks.</span>
+        </li>
+        <li>
+          <strong>冷却期规则：</strong>挑战失败者须进入为期两周的冷却期，期间不得再次发起挑战。
+          <span class="rule-en"><strong>Cooldown Period:</strong> A player who loses a challenge enters a two-week cooldown period, during which they may not issue another challenge.</span>
+        </li>
+        <li>
+          <strong>入榜资格：</strong>棋手每年须至少参与六场排名赛，方可纳入年度排行榜。
+          <span class="rule-en"><strong>Ranking Eligibility:</strong> Players must participate in at least six ranking matches per year to qualify for the annual leaderboard.</span>
+        </li>
+        <li>
+          <strong>排名更替：</strong>挑战成功者直接取代被挑战者的名次，原排名及其后的棋手依次顺延一位（例：第5名挑战第1名并获胜，则其升至第1名，原第1名降为第2名，原第2名降为第3名，以此类推）。
+          <span class="rule-en"><strong>Rank Replacement:</strong> A successful challenger directly takes the rank of the defeated player, and the defeated player along with everyone below them drops down one spot (e.g., if #5 defeats #1, #5 moves to #1, the former #1 drops to #2, the former #2 drops to #3, and so on).</span>
+        </li>
+        <li>
+          <strong>赛制与用时：</strong>挑战赛须分出胜负。常规赛共两局，双方各执一先一后（每方20分钟，每步加5秒）。若打平，则抽签决定先后手加赛一局快棋（10分钟包干）；若再战平，则交换先后手加赛一局超快棋（5分钟包干），该局和棋则执黑方胜。
+          <span class="rule-en"><strong>Format & Time Control:</strong> Every challenge match must produce a winner. The regular match consists of two games, with players alternating Red and Black (20 minutes + 5 seconds increment per move). If tied, a single rapid tiebreaker (10 minutes sudden death) is played, with colors decided by lot. If still tied, a blitz Armageddon tiebreaker (5 minutes sudden death) is played with colors reversed, where a draw counts as a win for Black.</span>
+        </li>
+        <li>
+          <strong>规则修订：</strong>理事会有权对本赛制进行补充与完善，任何修改均须经理事会表决，获得过半数赞成票方可通过。
+          <span class="rule-en"><strong>Rule Amendments:</strong> The council reserves the right to supplement and refine these rules. Any amendments must be put to a council vote and require a simple majority to pass.</span>
+        </li>
+        <li>
+          <strong>结算与奖金：</strong>年度排名结算截止日期为11月30日，奖金将于12月发放。前三名奖金分别为：冠军 S$350、亚军 S$300、季军 S$250。
+          <span class="rule-en"><strong>Annual Settlement & Prizes:</strong> The annual ranking cutoff date is 30 November, and prizes will be distributed in December. Prizes for the top three are: Champion S$350, 1st Runner-up S$300, and 2nd Runner-up S$250.</span>
+        </li>
       </ol>
-  </div>
+    </div> 
+
+    <div class="page-header">
+      <h1>麒 麟 榜</h1>
+      <p class="subtitle">30 November 2026</p>
+      <div class="gold-divider"></div>
+
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>棋手</th>
+              <th>积分 (Elo 20+5)</th>
+              <th>上局变化</th>
+              <th>得分 (Pts)</th>
+              <th>对局数</th>
+              <th>胜 / 和 / 负</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>鉏益南 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>2</td><td>于泓湜 （tbd）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>3</td><td>李永耀 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>4</td><td>唐永顺 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>5</td><td>朱永吉 （大师）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>6</td><td>吴家乐 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>7</td><td>陈中和 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>8</td><td>钟荣祥 （乙级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>9</td><td>罗进辉 （无级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>10</td><td>郭锦聪 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>11</td><td>李俊龙 （乙级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>12</td><td>汪靖轩 （无级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>13</td><td>高青松 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>14</td><td>郭文达 （甲级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>15</td><td>郭正有 （乙级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>16</td><td>洪健森 （乙级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>17</td><td>张起硕 (u18)（无级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>18</td><td>辜圣轩 （无级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>19</td><td>孙颖文 （乙级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>20</td><td>曾钧湧 （乙级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>21</td><td>林文才 （无级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+            <tr><td>22</td><td>戴文翔 （无级）</td><td>1500.0</td><td>0.0</td><td>0</td><td>0</td><td>0 / 0 / 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
 </body> 
-</html> 
+</html>
